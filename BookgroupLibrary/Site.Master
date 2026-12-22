@@ -10,7 +10,7 @@
     <link href="~/Styles/ThemeMarigold.css" rel="stylesheet" type="text/css" />
     <link href="~/Styles/ThemeOrchid.css" rel="stylesheet" type="text/css" />
     <link href="~/Styles/ThemeWood.css" rel="stylesheet" type="text/css" />
-    <link href="~/Styles/SiteStyles.css?v=20261112" rel="stylesheet" type="text/css" />
+    <link href="~/Styles/SiteStyles.css?v=20261221" rel="stylesheet" type="text/css" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -44,7 +44,7 @@
                                 Welcome <span class="bold">
                                 <asp:Label ID="lblHeadLoginName" runat="server" /></span>!
                                 [
-                                <asp:LoginStatus ID="HeadLoginStatus" runat="server" LogoutAction="Redirect" LogoutText="Log Out" LogoutPageUrl="~/Default.aspx?Logout=True" />
+                                <asp:LoginStatus ID="HeadLoginStatus" runat="server" LogoutAction="Redirect" LogoutText="Log Out" LogoutPageUrl="~/Default.aspx" OnLoggedOut="HeadLoginStatus_LoggedOut" />
                                 ]
                             </LoggedInTemplate>
                         </asp:LoginView>

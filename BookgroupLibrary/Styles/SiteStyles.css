@@ -347,6 +347,23 @@ div.accountInfo
     color: var(--login-background);
 }
 
+.passwordChangeOption .inlineCheckbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+    .passwordChangeOption .inlineCheckbox input[type="checkbox"] {
+        margin: 0;
+    }
+
+    .passwordChangeOption .inlineCheckbox label {
+        display: inline;
+        width: auto;
+        margin: 0;
+    }
+
 .loginDisplay a:link
 {
     color: var(--text-light);
@@ -360,6 +377,12 @@ div.accountInfo
 .loginDisplay a:hover
 {
     color: var(--text-light);
+}
+
+.loginWaitMessage {
+    margin-top: 8px;
+    font-style: italic;
+    color: var(--text--light);
 }
 
 .failureNotification

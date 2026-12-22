@@ -95,6 +95,11 @@ namespace BookgroupLibrary
 			Response.Redirect(Request.RawUrl);
 		}
 
+		protected void HeadLoginStatus_LoggedOut(object sender, EventArgs e)
+		{
+			Session.Remove("SignedOnUser");
+		}
+
 		protected void NavigationMenu_MenuItemClick(object sender, MenuEventArgs e)
 		{
 

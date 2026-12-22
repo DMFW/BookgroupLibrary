@@ -28,7 +28,6 @@ namespace BookgroupLibrary
 
 		protected void Page_Load(object sender, EventArgs e)
 		{
-
 			if (Session["SignedOnUser"] != null)
 			{
 				_SignedOnUser = (Account.SimpleUserStructure)Session["SignedOnUser"];
@@ -36,7 +35,7 @@ namespace BookgroupLibrary
 			else
 			{
 				// We shouldn't be on this page so however we got here, reject
-				Server.Transfer("Account/UnauthorisedPage.aspx", true);
+				Server.Transfer("~/Account/UnauthorisedPage.aspx", true);
 			}
 
 			_ConnectionSettings = Config.GetDBConnectionSettings("SouthendBookgroupConnectionString");

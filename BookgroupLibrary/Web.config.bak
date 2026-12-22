@@ -1,52 +1,63 @@
 ﻿<?xml version="1.0"?>
-
 <!--
   For more information on how to configure your ASP.NET application, please visit
   http://go.microsoft.com/fwlink/?LinkId=169433
   -->
-
 <configuration>
   <connectionStrings>
-    
-	<add name="SouthendBookgroupConnectionString" connectionString="Data Source=MASTER-64\DMFW;Initial Catalog=SouthendBookgroup;Integrated Security=SSPI;Persist Security Info=True;User ID=WebService;Password=Cerylia" providerName="System.Data.SqlClient" />
-
+    <add name="SouthendBookgroupConnectionString"
+     connectionString="Data Source=.\SQLEXPRESS;
+                       Initial Catalog=SouthendBookgroup;
+                       Integrated Security=SSPI;"
+     providerName="System.Data.SqlClient"/>
   </connectionStrings>
+  <!--
+    For a description of web.config changes see http://go.microsoft.com/fwlink/?LinkId=235367.
 
+    The following attributes can be set on the <httpRuntime> tag.
+      <system.Web>
+        <httpRuntime targetFramework="4.8" />
+      </system.Web>
+  -->
   <system.web>
-    <compilation debug="true" targetFramework="4.0" />
+    <compilation debug="true" targetFramework="4.8" />
+    <globalization fileEncoding="utf-8" requestEncoding="utf-8" responseEncoding="utf-8" culture="en-GB" uiCulture="en-GB" />
+
+    <machineKey validationKey="DB45561B3DE5A620CA5ED2B8A4B553D6DB9EDDCFE6DFFB28173D2CBACFA692BADA67AD96394FFC49856D570D3BFD5733AA020522AB708A8F0CFBC03AF02E22E4" decryptionKey="B44B6DDCD7B372DDCF550F6922D427E0A40685BF68063F645BF6C19DA4F86FDA" validation="HMACSHA256" decryption="AES" />
 
     <authentication mode="Forms">
-      <forms loginUrl="~/Account/Login.aspx" timeout="2880" />
+      <forms loginUrl="~/Account/Login.aspx"
+             requireSSL="true"
+             protection="All"
+             cookieless="UseCookies" />
     </authentication>
+    <httpCookies
+        httpOnlyCookies="true"
+        requireSSL="true" />
 
-    <membership>
+    <authorization>
+      <allow users="?" />
+    </authorization>
+    <membership defaultProvider="SiteSecurity">
       <providers>
-        <clear/>
-        <add name="AspNetSqlMembershipProvider" type="System.Web.Security.SqlMembershipProvider" connectionStringName="ApplicationServices"
-             enablePasswordRetrieval="false" enablePasswordReset="true" requiresQuestionAndAnswer="false" requiresUniqueEmail="false"
-             maxInvalidPasswordAttempts="5" minRequiredPasswordLength="6" minRequiredNonalphanumericCharacters="0" passwordAttemptWindow="10"
-             applicationName="/" />
+        <clear />
+        <add name="SiteSecurity" description="SQLServerCustomDriver" type="BookgroupLibrary.Account.BookgroupMembershipProvider" connectionStringName="SouthendBookgroupConnectionString"
+             enablePasswordRetrieval="false" enablePasswordReset="true" requiresQuestionAndAnswer="false" requiresUniqueEmail="false" passwordFormat="Hashed" maxInvalidPasswordAttempts="5"
+             minRequiredPasswordLength="8" minRequiredNonalphanumericCharacters="1" passwordAttemptWindow="10" passwordStrengthRegularExpression="" applicationName="BookgroupLibrary" />
       </providers>
     </membership>
 
-    <profile>
-      <providers>
-        <clear/>
-        <add name="AspNetSqlProfileProvider" type="System.Web.Profile.SqlProfileProvider" connectionStringName="ApplicationServices" applicationName="/"/>
-      </providers>
-    </profile>
-
-    <roleManager enabled="false">
-      <providers>
-        <clear/>
-        <add name="AspNetSqlRoleProvider" type="System.Web.Security.SqlRoleProvider" connectionStringName="ApplicationServices" applicationName="/" />
-        <add name="AspNetWindowsTokenRoleProvider" type="System.Web.Security.WindowsTokenRoleProvider" applicationName="/" />
-      </providers>
-    </roleManager>
-
   </system.web>
 
+  <appSettings>
+    <add key="BookgroupPasswordHashKey"
+         value="C93A9BE998C4469F13318361AA0380C403C705B05B6E09D23AAAD8C108D9590F02277A917D8AF0A0B5EBEFD31D7AF926558836DAE037FBBD801ACD4AD3E98075" />
+    <add key="CurrentPasswordHashVersion" value="2" />
+    <add key="EnablePasswordHashMigration" value="true" />
+  </appSettings>
+
   <system.webServer>
-     <modules runAllManagedModulesForAllRequests="true"/>
+    <modules runAllManagedModulesForAllRequests="true"/>
   </system.webServer>
+
 </configuration>

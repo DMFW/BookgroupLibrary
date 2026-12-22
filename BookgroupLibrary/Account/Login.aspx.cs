@@ -9,60 +9,72 @@ using SharedCode;
 
 namespace BookgroupLibrary.Account
 {
-    public struct SimpleUserStructure
-    {
-        public int GroupMemberID;
-        public string LoginName;
-        public string FirstName;
-        public string LastName; 
-        public bool IsAdministrator;
-    }
+	public struct SimpleUserStructure
+	{
+		public int GroupMemberID;
+		public string LoginName;
+		public string FirstName;
+		public string LastName;
+		public bool IsAdministrator;
+		public bool MustChangePassword;
+	}
 
-    public partial class Login : System.Web.UI.Page
-    {
+	public partial class Login : System.Web.UI.Page
+	{
 
-        BookgroupMembershipUser _LoggedOnUser;
+		BookgroupMembershipUser _LoggedOnUser;
 
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            
-        }
+		protected void Page_Load(object sender, EventArgs e)
+		{
+			bool isAuthenticated = Context.User != null && Context.User.Identity.IsAuthenticated;
 
-        protected void LoginButton_Click(object sender, EventArgs e)
-        {
-            BookgroupMembershipProvider SiteSecurity = (BookgroupMembershipProvider)Membership.Providers["SiteSecurity"];
 
-            TextBox UserName = (TextBox)ControlExtensions.FindControlRecursive(Page,"UserName");
-            TextBox Password = (TextBox)ControlExtensions.FindControlRecursive(Page, "Password");
+		}
 
-            try
-            {
-                if (SiteSecurity.LogOn(UserName.Text, Password.Text))
-                {
-                    _LoggedOnUser = (BookgroupMembershipUser)SiteSecurity.GetUser(UserName.Text, true);
-                    SimpleUserStructure signedOnUser = new SimpleUserStructure();
-                    signedOnUser.GroupMemberID = Int32.Parse(_LoggedOnUser.ProviderUserKey.ToString());
-                    signedOnUser.LoginName = _LoggedOnUser.UserName;
-                    signedOnUser.FirstName = _LoggedOnUser.FirstName;
-                    signedOnUser.LastName = _LoggedOnUser.LastName;
-                    signedOnUser.IsAdministrator = _LoggedOnUser.IsAdministrator;
+		protected void LoginUser_Authenticate(object sender, AuthenticateEventArgs e)
+		{
+			BookgroupMembershipProvider provider = (BookgroupMembershipProvider)Membership.Providers["SiteSecurity"];
+			e.Authenticated = provider.LogOn(LoginUser.UserName, LoginUser.Password);
+		}
 
-                    Session["SignedOnUser"] = signedOnUser;
-                }
-            }
-            catch (Exception error)
-            {
-                AddValidationMessage(error.Message, "LoginUserValidationGroup");
-            }
-        }
+		protected void LoginUser_LoggedIn(object sender, EventArgs e)
+		{
+			BookgroupMembershipProvider provider = (BookgroupMembershipProvider)Membership.Providers["SiteSecurity"];
+			BookgroupMembershipUser loggedOnUser = (BookgroupMembershipUser)provider.GetUser(LoginUser.UserName, true);
 
-        private void AddValidationMessage(string validationMessage, string validationGroup)
-        {
-            CustomValidator cv = new CustomValidator();
-            cv.ValidationGroup = validationGroup;
-            cv.IsValid = false;
-            cv.ErrorMessage = validationMessage;
-            this.Page.Validators.Add(cv);
-        }
-    }
+			if (loggedOnUser == null)
+			{
+				throw new InvalidOperationException(
+						"Authenticated user could not be retrieved.");
+			}
+
+			SimpleUserStructure signedOnUser = new SimpleUserStructure();
+
+			signedOnUser.GroupMemberID = Convert.ToInt32(loggedOnUser.ProviderUserKey);
+			signedOnUser.LoginName = loggedOnUser.UserName;
+			signedOnUser.FirstName = loggedOnUser.FirstName;
+			signedOnUser.LastName = loggedOnUser.LastName;
+			signedOnUser.IsAdministrator = loggedOnUser.IsAdministrator;
+			signedOnUser.MustChangePassword = loggedOnUser.MustChangePassword;
+			Session["SignedOnUser"] = signedOnUser;
+
+			CheckBox changePasswordCheckbox = (CheckBox)LoginUser.FindControl("ChangePasswordAfterLogin");
+
+			if (signedOnUser.MustChangePassword || (changePasswordCheckbox != null && changePasswordCheckbox.Checked))
+			{
+				LoginUser.DestinationPageUrl =
+						"~/Account/ChangePassword.aspx";
+			}
+		}
+
+		protected void LoginUser_LoginError(object sender,EventArgs e)
+		{
+			BookgroupMembershipProvider provider = (BookgroupMembershipProvider)Membership.Providers["SiteSecurity"];
+
+			if (!string.IsNullOrWhiteSpace(provider.LogOnValidationMessage))
+			{
+				LoginUser.FailureText = "Your login attempt was not successful. " + provider.LogOnValidationMessage;
+			}
+		}
+	}
 }

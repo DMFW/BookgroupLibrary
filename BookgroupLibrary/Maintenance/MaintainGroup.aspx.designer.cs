@@ -7,72 +7,74 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace BookgroupLibrary {
-    
-    
-    public partial class MaintainGroup {
-        
-        /// <summary>
-        /// pnlGridView control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlGridView;
-        
-        /// <summary>
-        /// grdGroupMembers control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView grdGroupMembers;
-        
-        /// <summary>
-        /// lbtnAddNewGroupMember control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lbtnAddNewGroupMember;
-        
-        /// <summary>
-        /// lbtnInsertGroupMember control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lbtnInsertGroupMember;
-        
-        /// <summary>
-        /// lbtnCancelInsertGroupMember control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lbtnCancelInsertGroupMember;
-        
-        /// <summary>
-        /// vsmGrid control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ValidationSummary vsmGrid;
-        
-        /// <summary>
-        /// SqlDataSourceGroupMembers control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSourceGroupMembers;
-    }
+namespace BookgroupLibrary
+{
+
+
+	public partial class MaintainGroup
+	{
+
+		/// <summary>
+		/// pnlGridView control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Panel pnlGridView;
+
+		/// <summary>
+		/// grdGroupMembers control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.GridView grdGroupMembers;
+
+		/// <summary>
+		/// lbtnAddNewGroupMember control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.LinkButton lbtnAddNewGroupMember;
+
+		/// <summary>
+		/// lbtnInsertGroupMember control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.LinkButton lbtnInsertGroupMember;
+
+		/// <summary>
+		/// lbtnCancelInsertGroupMember control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.LinkButton lbtnCancelInsertGroupMember;
+
+		/// <summary>
+		/// vsmGrid control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.ValidationSummary vsmGrid;
+
+		/// <summary>
+		/// SqlDataSourceGroupMembers control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSourceGroupMembers;
+	}
 }

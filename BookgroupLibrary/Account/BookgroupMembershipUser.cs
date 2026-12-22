@@ -15,70 +15,79 @@ using SharedCode;
 
 namespace BookgroupLibrary.Account
 {
-    public class BookgroupMembershipUser : MembershipUser
-    {
+	public class BookgroupMembershipUser : MembershipUser
+	{
 
-        private string _FirstName;
-        private string _LastName;
-        private bool _IsAdministrator;
+		private string _FirstName;
+		private string _LastName;
+		private bool _IsAdministrator;
+		private bool _MustChangePassword;
 
-        public string FirstName
-        {
-            get { return _FirstName; }
-            set { _FirstName = value; }
-        }
+		public string FirstName
+		{
+			get { return _FirstName; }
+			set { _FirstName = value; }
+		}
 
-        public string LastName
-        {
-            get { return _LastName; }
-            set { _LastName = value; }
-        }
+		public string LastName
+		{
+			get { return _LastName; }
+			set { _LastName = value; }
+		}
 
-        public string DisplayName
-        {
-            get { return _FirstName + " " + _LastName; }
-        }
+		public string DisplayName
+		{
+			get { return _FirstName + " " + _LastName; }
+		}
 
 
-        public bool IsAdministrator
-        {
-            get { return _IsAdministrator; }
-            set { _IsAdministrator = value; }
-        }
+		public bool IsAdministrator
+		{
+			get { return _IsAdministrator; }
+			set { _IsAdministrator = value; }
+		}
 
-        public BookgroupMembershipUser(string providername,
-                                      string username,
-                                      object providerUserKey,
-                                      string email,
-                                      string passwordQuestion,
-                                      string comment,
-                                      bool isApproved,
-                                      bool isLockedOut,
-                                      DateTime creationDate,
-                                      DateTime lastLoginDate,
-                                      DateTime lastActivityDate,
-                                      DateTime lastPasswordChangedDate,
-                                      DateTime lastLockedOutDate,
-                                      string firstName,
-                                      string lastName,
-                                      bool isAdministrator) :
-                                  base(providername,
-                                       username,
-                                       providerUserKey,
-                                       email,
-                                       passwordQuestion,
-                                       comment,
-                                       isApproved,
-                                       isLockedOut,
-                                       creationDate,
-                                       lastLoginDate,
-                                       lastActivityDate,
-                                       lastPasswordChangedDate,
-                                       lastLockedOutDate)
-        {
-            this.IsAdministrator = isAdministrator;
-            this.FirstName = firstName;
-            this.LastName = lastName;
-        }
-    }
+		public bool MustChangePassword
+		{
+			get { return _MustChangePassword; }
+			set { _MustChangePassword = value; }
+		}
+
+		public BookgroupMembershipUser(string providername,
+																			string username,
+																			object providerUserKey,
+																			string email,
+																			string passwordQuestion,
+																			string comment,
+																			bool isApproved,
+																			bool isLockedOut,
+																			bool mustChangePassword,
+																			DateTime creationDate,
+																			DateTime lastLoginDate,
+																			DateTime lastActivityDate,
+																			DateTime lastPasswordChangedDate,
+																			DateTime lastLockedOutDate,
+																			string firstName,
+																			string lastName,
+																			bool isAdministrator) :
+																	base(providername,
+																			 username,
+																			 providerUserKey,
+																			 email,
+																			 passwordQuestion,
+																			 comment,
+																			 isApproved,
+																			 isLockedOut,
+																			 creationDate,
+																			 lastLoginDate,
+																			 lastActivityDate,
+																			 lastPasswordChangedDate,
+																			 lastLockedOutDate)
+		{
+			this.IsAdministrator = isAdministrator;
+			this.FirstName = firstName;
+			this.LastName = lastName;
+			this.MustChangePassword = mustChangePassword;
+		}
+	}
 }

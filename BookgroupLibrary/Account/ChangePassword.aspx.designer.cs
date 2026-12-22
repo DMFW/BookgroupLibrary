@@ -7,27 +7,38 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace BookgroupLibrary.Account {
-    
-    
-    public partial class ChangePassword {
-        
-        /// <summary>
-        /// lblPasswordIdentity control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPasswordIdentity;
-        
-        /// <summary>
-        /// ChangeUserPassword control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ChangePassword ChangeUserPassword;
-    }
+namespace BookgroupLibrary.Account
+{
+
+
+	public partial class ChangePassword
+	{
+
+		/// <summary>
+		/// lblPasswordIdentity control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Label lblPasswordIdentity;
+
+		/// <summary>
+		/// lblCompulsoryChange control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Label lblCompulsoryChange;
+
+		/// <summary>
+		/// ChangeUserPassword control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.ChangePassword ChangeUserPassword;
+	}
 }

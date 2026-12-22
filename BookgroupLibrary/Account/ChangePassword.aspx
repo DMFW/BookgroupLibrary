@@ -6,16 +6,17 @@
 <asp:Content ID="BodyContent" runat="server" ContentPlaceHolderID="MainContent">
     <h2>
         Change Password : 
-				<asp:Label ID="lblPasswordIdentity" runat="server"></asp:Label>
+		<asp:Label ID="lblPasswordIdentity" runat="server"></asp:Label>
     </h2>
+    <asp:Label ID="lblCompulsoryChange" runat="server" Visible="false" CssClass="failureNotification" Text="You must change your temporary password before continuing to use the website." />
     <p>
-			<p>Use the form below to change your password.</p>
+        Use the form below to change your password.
     </p>
     <p>
         New passwords are required to be a minimum of <%= Membership.MinRequiredPasswordLength %> characters in length.
     </p>
-    <asp:ChangePassword ID="ChangeUserPassword" runat="server" CancelDestinationPageUrl="~/Maintenance/MaintainGroup.aspx" EnableViewState="true" RenderOuterTable="false" 
-         SuccessPageUrl="ChangePasswordSuccess.aspx" OnCancelButtonClick="ChangeUserPassword_Cancel">
+    <asp:ChangePassword ID="ChangeUserPassword" runat="server" MembershipProvider="SiteSecurity" EnableViewState="true" RenderOuterTable="false" 
+         SuccessPageUrl="ChangePasswordSuccess.aspx" OnCancelButtonClick="ChangeUserPassword_Cancel" OnChangePasswordError="ChangeUserPassword_ChangePasswordError" OnChangedPassword="ChangeUserPassword_ChangedPassword">
         <ChangePasswordTemplate>
             <span class="failureNotification">
                 <asp:Literal ID="FailureText" runat="server"></asp:Literal>
